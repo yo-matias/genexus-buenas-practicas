@@ -17,8 +17,8 @@ This guide was written with the following objectives in mind:
 ## Table of Contents
 
   1. [Naming](#naming)
-  1. [Enumerated Domains](#enumerated-domains)
   1. [Indent and Spacing](#indent-and-spacing)
+  1. [Enumerated Domains](#enumerated-domains)
   1. [Structured Data Types](#structured-data-types)
   1. [Strings](#strings)
   1. [Comments](#comments)
@@ -64,12 +64,12 @@ This guide was written with the following objectives in mind:
 
     ```javascript
     // bad
-    &_ClientName = "John Doe"
-    &ClientName_ = "John Doe"
+    &_ClientName = 'John Doe'
+    &ClientName_ = 'John Doe'
     Proc: _ClientCreate
 
     // good
-    &ClientName = "John Doe"
+    &ClientName = 'John Doe'
     ```
 
   <a name="naming-enums"></a><a name="1.4"></a>
@@ -144,19 +144,19 @@ This guide was written with the following objectives in mind:
     > Indentation gives developers a better reading of the source code. If we adopt a standard indentation, it makes it easier for everyone else to understand the source code.
 
     ```javascript
-    // bad
+    // bad: not indented
     if &DocumentType = DocumentTypes.Sale
-    msg( "Sale")
+    msg( 'Sale')
     endif
 
-    // bad
+    // bad: indented with spaces
     if &DocumentType = DocumentTypes.Sale
-    		msg( "Sale")
+      msg( 'Sale')
     endif
 
-    // good
+    // good: indented with one tab
     if &DocumentType = DocumentTypes.Sale
-        msg( "Sale")
+    	msg( 'Sale')
     endif
     ```
 
@@ -199,7 +199,7 @@ This guide was written with the following objectives in mind:
     // bad
     for each
        defined by ClientName
-       for each Documents
+       for each Document
           ...
        endfor
     endfor
@@ -217,7 +217,7 @@ This guide was written with the following objectives in mind:
     for each
        defined by ClientName
 
-       for each Documents
+       for each Document
           ...
        endfor
     endfor
@@ -251,25 +251,25 @@ This guide was written with the following objectives in mind:
 
     ```javascript
     // bad
-    if &HttpResponse = "GET"
+    if &HttpMethod = 'GET'
 
     // good
-    // Create an enumerated domain HTTPMethod with the possible values ( POST, GET)
-    if &HttpResponse = HTTPMethod.Get
+    // Create an enumerated domain HttpMethods with the possible values ( Post, Get)
+    if &HttpMethod = HttpMethods.Get
     ```
 
   <a name="enums-datatype"></a><a name="3.2"></a>
   - [3.2](#enums-datatype) Enumerated domains whose value will be stored in the database should be of type CHAR.
-      > This makes it easier to read the queries the user runs directly against the database. It is preferable to use CHAR(2 to 3) to optimize searches through small indexes.
+      > This makes it easier to read the queries the user runs directly against the database. A short CHAR, 2 to 3 characters long, keeps the indexes on those attributes small.
 
     ```javascript
     // bad
-    AccountMovement.Credit 1
-    AccountMovement.Debit  2
+    MovementTypes.Credit 1
+    MovementTypes.Debit  2
 
     // good
-    AccountMovement.Credit "CRE"
-    AccountMovement.Debit  "DEB"
+    MovementTypes.Credit 'CRE'
+    MovementTypes.Debit  'DEB'
     ```
 
   <a name="enums-default"></a><a name="3.3"></a>
@@ -278,12 +278,12 @@ This guide was written with the following objectives in mind:
 
     ```javascript
     // bad
-    ReadMode.Normal     ""
-    ReadMode.Sequential "S"
+    ReadModes.Normal     ''
+    ReadModes.Sequential 'S'
 
     // good
-    ReadMode.Normal     "N"
-    ReadMode.Sequential "S"
+    ReadModes.Normal     'N'
+    ReadModes.Sequential 'S'
     ```
 
 **[Back to Top](#table-of-contents)**
@@ -298,13 +298,13 @@ This guide was written with the following objectives in mind:
     // &Clients list of SDT:Client
 
     // bad
-    for each Clients
+    for each Client
        &Client.ClientName = ClientName
        &Clients.Add( &Client.Clone())
     endfor
 
     // good
-    for each Clients
+    for each Client
        &Client = new()
        &Client.ClientName = ClientName
        &Clients.Add( &Client)
@@ -336,10 +336,10 @@ This guide was written with the following objectives in mind:
 
     ```javascript
     // bad
-    &Msg = "Client #" + &ClientId.ToString() + " is called " + &ClientName
+    &Msg = 'Client #' + &ClientId.ToString() + ' is called ' + &ClientName
 
     // good
-    &Msg = format( "Client # %1 is called %2", &ClientId.ToString(), &ClientName)
+    &Msg = format( 'Client # %1 is called %2', &ClientId.ToString(), &ClientName)
     ```
 
 	This solves translation according to context. For example,
@@ -357,13 +357,15 @@ This guide was written with the following objectives in mind:
 	```javascript
 	// bad
 	&Msg = "confirm('Are you sure you want to add an exception?')"
-    &LstExc.JSEvent( "onclick", &Msg)
+    &LstExc.JSEvent( !'onclick', &Msg)
 
 	// good
-	&Msg = format( !"confirm('%1')", "Are you sure you want to add an exception?")
-    &LstExc.JSEvent( "onclick", &Msg)
+	&Msg = format( !"confirm('%1')", 'Are you sure you want to add an exception?')
+    &LstExc.JSEvent( !'onclick', &Msg)
 
 	```
+
+	The event name (`onclick`) takes `!` because it must not be translated (rule [5.2](#strings-trans)). The script stays in double quotes because it contains single quotes. If the translated text may include single quotes (for example, in French: *l'exception*), escape them before building the script; otherwise the JavaScript breaks.
 
   <a name="strings-trans"></a><a name="5.2"></a>
   - [5.2](#strings-trans) Use !"" for strings that must not be translated.
@@ -371,10 +373,10 @@ This guide was written with the following objectives in mind:
 
     ```javascript
     // bad
-    &ParmVal = ParamGet( "GLOBAL ENCRYPT KEY")
+    &ParmVal = ParamGet( 'GLOBAL ENCRYPT KEY')
 
     // good
-    &ParmVal = ParamGet( !"GLOBAL ENCRYPT KEY")
+    &ParmVal = ParamGet( !'GLOBAL ENCRYPT KEY')
     ```
 
   <a name="strings-quotation"></a><a name="5.3"></a>
@@ -423,28 +425,28 @@ This guide was written with the following objectives in mind:
 
     ```javascript
     // bad
-    &ClientName = "John Doe" // Assign the name to the variable
+    &ClientName = 'John Doe' // Assign the name to the variable
 
     // good
     // Assign the name to the variable
-    &ClientName = "John Doe"
+    &ClientName = 'John Doe'
 
     // bad
     sub 'CreateClient'
-       msg( "Creating client", status)
+       msg( 'Creating client', status)
        // Create the client
        &ClientBC = new()
-       &ClientBC.ClientName = "John Doe"
+       &ClientBC.ClientName = 'John Doe'
        &ClientBC.Save()
     endsub
 
     // good
     sub 'CreateClient'
-       msg( "Creating client", status)
+       msg( 'Creating client', status)
 
        // Create the client
        &ClientBC = new()
-       &ClientBC.ClientName = "John Doe"
+       &ClientBC.ClientName = 'John Doe'
        &ClientBC.Save()
     endsub
 
@@ -452,7 +454,7 @@ This guide was written with the following objectives in mind:
     sub 'CreateClient'
        // Create the client
        &ClientBC = new()
-       &ClientBC.ClientName = "John Doe"
+       &ClientBC.ClientName = 'John Doe'
        &ClientBC.Save()
     endsub
     ```
@@ -500,7 +502,7 @@ This guide was written with the following objectives in mind:
 
     ```javascript
     // TODO: Implement the subroutine
-    sub "CreateClient"
+    sub 'CreateClient'
     endsub
     ```
 
@@ -568,15 +570,15 @@ This guide was written with the following objectives in mind:
 	endcase
 
     // also good - When there are multiple cases and the action is a single line.
-	> This makes it easier to read all the options without scrolling.
+    // This makes it easier to read all the options without scrolling.
     do case
-       case &Action = Action.Update      do 'DoUpdate'
-       case &Action = Action.Insert      do 'DoInsert'
-       case &Action = Action.Regenerate  do 'DoRegenerate'
-       case &Action = Action.Clean       do 'DoClean'
-       case &Action = Action.Refresh     do 'DoRefresh'
-       case &Action = Action.Reload      do 'DoReload'
-       otherwise	do 'UnexpectedAction'
+       case &Action = Actions.Update     do 'DoUpdate'
+       case &Action = Actions.Insert     do 'DoInsert'
+       case &Action = Actions.Regenerate do 'DoRegenerate'
+       case &Action = Actions.Clean      do 'DoClean'
+       case &Action = Actions.Refresh    do 'DoRefresh'
+       case &Action = Actions.Reload     do 'DoReload'
+       otherwise                         do 'UnexpectedAction'
 	endcase
     ```
 
@@ -586,15 +588,16 @@ This guide was written with the following objectives in mind:
 
     ```javascript
     // bad
-    for each Documents
-       if DocumentType = DocumentTypes.Sales
+    for each Document
+       if DocumentType = DocumentTypes.Sale
           ...
        endif
     endfor
 
     // good
-    for each
-       where DocumentType = DocumentTypes.Sales
+    for each Document
+       where DocumentType = DocumentTypes.Sale
+
        ...
     endfor
     ```
@@ -604,15 +607,16 @@ This guide was written with the following objectives in mind:
 
     ```javascript
     // bad
-    for each Documents
-       where DocumentType = DocumentTypes.Sales
+    for each Document
+       where DocumentType = DocumentTypes.Sale
        where DocumentDate >= &StartDate or null(&StartDate)
+
        ...
     endfor
 
     // good
-    for each
-       where DocumentType = DocumentTypes.Sales
+    for each Document
+       where DocumentType = DocumentTypes.Sale
        where DocumentDate >= &StartDate when not &StartDate.IsEmpty()
 
        ...
@@ -655,7 +659,7 @@ This guide was written with the following objectives in mind:
 	 parm( in:&ClientName, in:&ClientLastName, in:&ClientPhone, in:&ClientAddress, in:&ClientDOB);
 
 	 // good
-	 parm( in:&sdtClient);
+	 parm( in:&Client);
 
 	 // Web service example
 	 // bad
@@ -671,7 +675,7 @@ This guide was written with the following objectives in mind:
 
   <a name="subs--title"></a><a name="9.1"></a>
   - [9.1](#subs--title) When defining subroutines, add the name as a comment on the same line.
-  > This lets us see the subroutine name when they are collapsed.
+  > This lets us see the subroutine name when they are collapsed. This is the exception to rule [6.2](#comments--singleline), which asks not to comment at the end of a line.
 
   ```javascript
    // bad
@@ -709,10 +713,10 @@ This guide was written with the following objectives in mind:
 
 	```javascript
 	// Parameters
-	parm( out:&Version)
+	parm( out:&Version);
 
 	// Source
-	&Version = !"1.05.06"
+	&Version = !'1.05.06'
 	```
 
   <a name="bpractices--defpro"></a><a name="10.3"></a>
@@ -752,7 +756,7 @@ This guide was written with the following objectives in mind:
 
   - [GeneXus Wiki](http://wiki.genexus.com/) - GeneXus
   - [GeneXus Training](http://training.genexus.com) - GeneXus
-  - [GeneXus Developpers](http://developers.genexus.com) - GeneXus
+  - [GeneXus Developers](http://developers.genexus.com) - GeneXus
   - [GeneXus Marketplace](http://marketplace.genexus.com) - GeneXus
   - [GeneXus Search](http://search.genexus.com/) - GeneXus
   - [Stackoverflow](https://es.stackoverflow.com/questions/tagged/genexus)

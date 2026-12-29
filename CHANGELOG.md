@@ -30,6 +30,39 @@ Las reglas propuestas y todavía **no** incorporadas a la guía viven en
 ### Eliminado
 - `changelog.txt`, reemplazado por `CHANGELOG.md` y `ROADMAP.md`.
 
+### Corregido
+- Numeración y anclas de `README.md`, alineadas con la traducción al inglés: el segundo
+  SDT pasa a ser la regla 4.2, la regla 7.5 deja de mostrarse como `[7.4]` y se
+  corrigen las anclas duplicadas o mal enlazadas de las reglas 3.2, 5.3, 7.5, 9.1, 10.2
+  y 10.8.
+- La Tabla de Contenidos de ambos idiomas listaba "Dominios enumerados" antes que
+  "Indentación y espaciado", al revés que el cuerpo del documento.
+- Regla 7.2: el motivo del último ejemplo había quedado como cita (`>`) dentro del bloque
+  de código; pasa a ser un comentario.
+- Errores de tipeo y ortografía en `README.md` ("Identación", "Utpdate", "Read commited",
+  "visializar", "procedimietnos", "Developpers", entre otros). Los títulos que cambian
+  conservan su ancla anterior para no romper enlaces externos.
+- Ejemplos que contradecían las propias reglas de la guía, en ambos idiomas:
+    - Regla 2.1: los ejemplos estaban invertidos (el *bien* usaba espacios y un *mal*,
+      tabuladores).
+    - Dominios enumerados con el calificador en plural y valores en singular (regla 1.4):
+      `DocumentoTipos.Venta`, `MovimientoTipos`, `LecturaModos`, `Actions`, `HttpMetodos`;
+      `Debito` sin tilde, como en la regla 3.2.
+    - Transacciones en singular en los `for each` (regla 1.7), con la transacción base
+      también en los ejemplos *bien* de las reglas 7.3 y 7.4, y la línea en blanco tras
+      el `where` (regla 2.3).
+    - Comilla simple en los ejemplos (regla 5.3), salvo el script de la regla 5.1, que
+      contiene comillas simples.
+    - `&sdtCliente` pasa a `&Cliente` (regla 1.2) y `DocumentoRecalculo` a
+      `DocumentoRecalcular` (la regla 1.5 termina en una acción).
+- Regla 3.1: la variable comparada con el método HTTP se llamaba `&HttpResponse`.
+- Regla 5.1: `"onclick"` pasa a `!'onclick'` (regla 5.2) y se advierte sobre las comillas
+  simples en el texto traducido.
+- Regla 3.2: se aclara que el CHAR de 2 a 3 caracteres es para que los índices sean chicos
+  frente a un CHAR más largo.
+- Regla 9.1: se aclara que es la excepción a la regla 6.2.
+- Regla 10.2: faltaba el `;` al final de la regla `parm`.
+
 ## [2024-08-19]
 
 ### Agregado
