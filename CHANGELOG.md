@@ -30,6 +30,19 @@ Las reglas propuestas y todavía **no** incorporadas a la guía viven en
 ### Eliminado
 - `changelog.txt`, reemplazado por `CHANGELOG.md` y `ROADMAP.md`.
 
+### Corregido
+- Numeración y anclas de `README.md`, alineadas con la traducción al inglés: el segundo
+  SDT pasa a ser la regla 4.2, la regla 7.5 deja de mostrarse como `[7.4]` y se
+  corrigen las anclas duplicadas o mal enlazadas de las reglas 3.2, 5.3, 7.5, 9.1, 10.2
+  y 10.8.
+- La Tabla de Contenidos de ambos idiomas listaba "Dominios enumerados" antes que
+  "Indentación y espaciado", al revés que el cuerpo del documento.
+- Regla 7.2: el motivo del último ejemplo había quedado como cita (`>`) dentro del bloque
+  de código; pasa a ser un comentario.
+- Errores de tipeo y ortografía en `README.md` ("Identación", "Utpdate", "Read commited",
+  "visializar", "procedimietnos", "Developpers", entre otros). Los títulos que cambian
+  conservan su ancla anterior para no romper enlaces externos.
+
 ## [2024-08-19]
 
 ### Agregado

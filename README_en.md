@@ -17,8 +17,8 @@ This guide was written with the following objectives in mind:
 ## Table of Contents
 
   1. [Naming](#naming)
-  1. [Enumerated Domains](#enumerated-domains)
   1. [Indent and Spacing](#indent-and-spacing)
+  1. [Enumerated Domains](#enumerated-domains)
   1. [Structured Data Types](#structured-data-types)
   1. [Strings](#strings)
   1. [Comments](#comments)
@@ -568,7 +568,7 @@ This guide was written with the following objectives in mind:
 	endcase
 
     // also good - When there are multiple cases and the action is a single line.
-	> This makes it easier to read all the options without scrolling.
+    // This makes it easier to read all the options without scrolling.
     do case
        case &Action = Action.Update      do 'DoUpdate'
        case &Action = Action.Insert      do 'DoInsert'
@@ -576,7 +576,7 @@ This guide was written with the following objectives in mind:
        case &Action = Action.Clean       do 'DoClean'
        case &Action = Action.Refresh     do 'DoRefresh'
        case &Action = Action.Reload      do 'DoReload'
-       otherwise	do 'UnexpectedAction'
+       otherwise                         do 'UnexpectedAction'
 	endcase
     ```
 
@@ -752,7 +752,7 @@ This guide was written with the following objectives in mind:
 
   - [GeneXus Wiki](http://wiki.genexus.com/) - GeneXus
   - [GeneXus Training](http://training.genexus.com) - GeneXus
-  - [GeneXus Developpers](http://developers.genexus.com) - GeneXus
+  - [GeneXus Developers](http://developers.genexus.com) - GeneXus
   - [GeneXus Marketplace](http://marketplace.genexus.com) - GeneXus
   - [GeneXus Search](http://search.genexus.com/) - GeneXus
   - [Stackoverflow](https://es.stackoverflow.com/questions/tagged/genexus)

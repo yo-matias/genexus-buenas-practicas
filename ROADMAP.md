@@ -65,11 +65,3 @@ Contenido ya publicado que se contradice y conviene resolver:
   2.1, 5.1, entre otras) siguen con comilla doble.
 - **La regla 2.1 usa `DocumentoTipos.Venta` y `DocumentoTipo.Venta` en el mismo bloque.**
   Según la regla 1.4, el dominio enumerado va en plural.
-- **Numeración y anclas rotas en `README.md`.** La traducción al inglés se dejó con la
-  numeración corregida; el español todavía arrastra estos errores y conviene alinearlo:
-    - Los dos SDT de la sección 4 están numerados ambos como `4.1` (el segundo debería
-      ser `4.2`, como quedó en inglés).
-    - La regla 7.5 muestra la etiqueta `[7.4]` (debería ser `[7.5]`).
-    - Anclas `<a name="...">` duplicadas o cuyo enlace no coincide con el ancla: en las
-      reglas 3.2 (`enums-use` repetido), 5.3 (enlaza a `strings-trans`), 7.5, 9.1
-      (enlaza a `parms--title`), 10.2 y 10.8.
