@@ -55,13 +55,9 @@ Utilizar un prefijo para poder referenciar dónde se usa la clase: `ThemeClass:E
 
 ## Inconsistencias detectadas en la guía
 
-Contenido ya publicado que se contradice y conviene resolver:
+Contenido ya publicado que conviene resolver:
 
-- **Los ejemplos de la regla 2.1 están invertidos respecto de la propia regla.** La regla
-  pide tabuladores en lugar de espacios, pero el ejemplo marcado como *bien* usa cuatro
-  espacios y uno de los marcados como *mal* usa tabuladores.
-- **Los ejemplos usan comilla doble, contra la regla 5.3.** Desde el 2021-08-25 la guía
-  pide comilla simple por defecto, pero los ejemplos del resto del documento (reglas 1.3,
-  2.1, 5.1, entre otras) siguen con comilla doble.
-- **La regla 2.1 usa `DocumentoTipos.Venta` y `DocumentoTipo.Venta` en el mismo bloque.**
-  Según la regla 1.4, el dominio enumerado va en plural.
+- **Los enlaces al wiki de GeneXus ya no llevan a la página citada.** Las direcciones
+  `wiki.genexus.com/commwiki/servlet/wiki?...` (reglas 1.6, 1.7, 2.3, 5.1, 7.2, 7.3 y 7.4,
+  y la sección Recursos) hoy redirigen a la portada de `docs.genexus.com`. Hay que
+  reemplazarlas por la dirección actual de cada página, en los dos idiomas.

@@ -63,12 +63,12 @@ La presente guía se realizó buscando los siguientes objetivos:
 
     ```javascript
     // mal
-    &_CliNom = "John Doe"
-    &CliNom_ = "John Doe"
+    &_CliNom = 'John Doe'
+    &CliNom_ = 'John Doe'
     Proc: _ClienteCrear
 
     // bien
-    &CliNom = "John Doe"
+    &CliNom = 'John Doe'
     ```
 
   <a name="naming-enums"></a><a name="1.4"></a>
@@ -84,7 +84,7 @@ La presente guía se realizó buscando los siguientes objetivos:
 
     // bien
     DocumentoTipos { Venta, Compra, etc}
-    DocumentoModos { Credito, Débito}
+    DocumentoModos { Credito, Debito}
     ```
 
   <a name="naming-procs"></a><a name="1.5"></a>
@@ -99,10 +99,10 @@ La presente guía se realizó buscando los siguientes objetivos:
 
     // bien
     ClienteUpsert
-	ClienteEliminar
+    ClienteEliminar
     ClienteFechaModificadoGet
     ClienteFechaModificadoSet
-	DocumentoRecalculo
+    DocumentoRecalcular
 	```
 
   <a name="naming-gik"></a><a name="1.6"></a>
@@ -144,19 +144,19 @@ La presente guía se realizó buscando los siguientes objetivos:
     > La indentación ofrece a los desarrolladores una mejor lectura del código fuente. Si tomamos una indentación estándar, facilitará al resto entender el código fuente.
 
 	 ```javascript
-    // mal
+    // mal: sin indentar
     if &DocumentoTipo = DocumentoTipos.Venta
-    msg( "Venta")
+    msg( 'Venta')
     endif
 
-    // mal
-    if &DocumentoTipo = DocumentoTipo.Venta
-    		msg( "Venta")
+    // mal: indentado con espacios
+    if &DocumentoTipo = DocumentoTipos.Venta
+      msg( 'Venta')
     endif
 
-    // bien
-    if &DocumentoTipo = DocumentoTipo.Venta
-        msg( "Venta")
+    // bien: indentado con un tabulador
+    if &DocumentoTipo = DocumentoTipos.Venta
+    	msg( 'Venta')
     endif
     ```
 
@@ -166,7 +166,7 @@ La presente guía se realizó buscando los siguientes objetivos:
 	 ```javascript
     // mal
     for each
-    where DocumentoTipo = DocumentoTipo.Venta
+    where DocumentoTipo = DocumentoTipos.Venta
     ...
     endfor
 
@@ -178,7 +178,7 @@ La presente guía se realizó buscando los siguientes objetivos:
 
     // bien
     for each
-        where DocumentoTipo = DocumentoTipo.Venta
+        where DocumentoTipo = DocumentoTipos.Venta
 
         ...
     endfor
@@ -189,7 +189,7 @@ La presente guía se realizó buscando los siguientes objetivos:
 	```javascript
     // mal
     for each
-       where DocumentoTipo = DocumentoTipo.Venta
+       where DocumentoTipo = DocumentoTipos.Venta
        if DocTot > LimCreMto
           ...
        endif
@@ -198,7 +198,7 @@ La presente guía se realizó buscando los siguientes objetivos:
     // mal
     for each
        defined by ClienteNombre
-       for each Documentos
+       for each Documento
           ...
        endfor
     endfor
@@ -216,7 +216,7 @@ La presente guía se realizó buscando los siguientes objetivos:
     for each
        defined by ClienteNombre
 
-       for each Documentos
+       for each Documento
           ...
        endfor
     endfor
@@ -250,25 +250,25 @@ La presente guía se realizó buscando los siguientes objetivos:
 
     ```javascript
     // mal
-    if &HttpResponse = "GET"
+    if &HttpMetodo = 'GET'
 
     // bien
-    // Crear un dominio enumerado HTTPMethod con los posibles valores ( POST, GET)
-    if &HttpResponse = HTTPMethod.Get
+    // Crear un dominio enumerado HttpMetodos con los posibles valores ( Post, Get)
+    if &HttpMetodo = HttpMetodos.Get
     ```
 
   <a name="enums-datatype"></a><a name="3.2"></a>
   - [3.2](#enums-datatype) Los dominios enumerados cuyo valor quedará registrado en la base de datos, deberán ser de tipo CHAR.
-      > Es para facilitar la lectura de las consultas realizadas directamente a la base de datos por el usuario. Es preferible que se utilice CHAR(2 a 3) para optimizar búsqueda mediante índices pequeños.
+      > Es para facilitar la lectura de las consultas realizadas directamente a la base de datos por el usuario. Conviene que sea un CHAR corto, de 2 a 3 caracteres, para que los índices sobre esos atributos sigan siendo pequeños.
 
 	```javascript
 	// mal
-	MovimientoCuenta.Credito 1
-	MovimientoCuenta.Debito  2
+	MovimientoTipos.Credito 1
+	MovimientoTipos.Debito  2
 
 	// bien
-	MovimientoCuenta.Credito "CRE"
-	MovimientoCuenta.Debito  "DEB"
+	MovimientoTipos.Credito 'CRE'
+	MovimientoTipos.Debito  'DEB'
 	```
 
   <a name="enums-default"></a><a name="3.3"></a>
@@ -277,12 +277,12 @@ La presente guía se realizó buscando los siguientes objetivos:
 
 	```javascript
 	// mal
-	ModoLectura.Normal     ""
-	ModoLectura.Secuencial "S"
+	LecturaModos.Normal     ''
+	LecturaModos.Secuencial 'S'
 
 	// bien
-	ModoLectura.Normal     "N"
-	ModoLectura.Secuencial "S"
+	LecturaModos.Normal     'N'
+	LecturaModos.Secuencial 'S'
 	```
 
 **[Volver al inicio](#tabla-de-contenidos)**
@@ -297,13 +297,13 @@ La presente guía se realizó buscando los siguientes objetivos:
     // &Clientes lista de SDT:Cliente
 
     // mal
-    for each Clientes
+    for each Cliente
        &Cliente.CliNom = CliNom
        &Clientes.Add( &Cliente.Clone())
     endfor
 
     // bien
-    for each Clientes
+    for each Cliente
        &Cliente = new()
        &Cliente.CliNom = CliNom
        &Clientes.Add( &Cliente)
@@ -334,10 +334,10 @@ La presente guía se realizó buscando los siguientes objetivos:
 
     ```javascript
     // mal
-    &Msg = "El cliente Nro." + &CliId.ToString() + " se llama " + &CliNom
+    &Msg = 'El cliente Nro.' + &CliId.ToString() + ' se llama ' + &CliNom
 
     // bien
-    &Msg = format( "El cliente Nro. %1 se llama %2", &CliId.ToString(), &CliNom)
+    &Msg = format( 'El cliente Nro. %1 se llama %2', &CliId.ToString(), &CliNom)
     ```
 
 	Esto soluciona la traducción según contexto. Por ejemplo,
@@ -355,13 +355,15 @@ La presente guía se realizó buscando los siguientes objetivos:
 	```javascript
 	// mal
 	&Msg = "confirm('¿Está seguro de agregar excepción?')"
-    &LstExc.JSEvent( "onclick", &Msg)
+    &LstExc.JSEvent( !'onclick', &Msg)
 
 	// bien
-	&Msg = format( !"confirm('%1')", "¿Está seguro de agregar excepción?")
-    &LstExc.JSEvent( "onclick", &Msg)
+	&Msg = format( !"confirm('%1')", '¿Está seguro de agregar excepción?')
+    &LstExc.JSEvent( !'onclick', &Msg)
 
 	```
+
+	El nombre del evento (`onclick`) lleva `!` porque no debe traducirse (regla [5.2](#strings-trans)). El script queda entre comillas dobles porque contiene comillas simples. Si el texto traducido puede incluir comillas simples (por ejemplo, en francés: *l'exception*), hay que escaparlas antes de armar el script; de lo contrario el JavaScript queda roto.
 
   <a name="strings-trans"></a><a name="5.2"></a>
   - [5.2](#strings-trans) Utilizar !"" para strings que no deben ser traducidos.
@@ -369,10 +371,10 @@ La presente guía se realizó buscando los siguientes objetivos:
 
     ```javascript
     // mal
-    &ParVal = ParamGet( "GLOBAL ENCRYPT KEY")
+    &ParVal = ParamGet( 'GLOBAL ENCRYPT KEY')
 
     // bien
-    &ParVal = ParamGet( !"GLOBAL ENCRYPT KEY")
+    &ParVal = ParamGet( !'GLOBAL ENCRYPT KEY')
     ```
   <a name="strings-quotation"></a><a name="5.3"></a>
   - [5.3](#strings-quotation) Utilizar comilla simple por defecto.
@@ -420,28 +422,28 @@ La presente guía se realizó buscando los siguientes objetivos:
 
     ```javascript
     // mal
-    &CliNom = "John Doe" // Se asigna el nombre a la variable
+    &CliNom = 'John Doe' // Se asigna el nombre a la variable
 
     // bien
     // Se asigna el nombre a la variable
-    &CliNom = "John Doe"
+    &CliNom = 'John Doe'
 
     // mal
     sub 'CrearCliente'
-       msg( "Creando cliente", status)
+       msg( 'Creando cliente', status)
        // Se crea el cliente
        &ClienteBC = new()
-       &ClienteBC.CliNom = "John Doe"
+       &ClienteBC.CliNom = 'John Doe'
        &ClienteBC.Save()
     endsub
 
     // bien
     sub 'CrearCliente'
-       msg( "Creando cliente", status)
+       msg( 'Creando cliente', status)
 
        // Se crea el cliente
        &ClienteBC = new()
-       &ClienteBC.CliNom = "John Doe"
+       &ClienteBC.CliNom = 'John Doe'
        &ClienteBC.Save()
     endsub
 
@@ -449,7 +451,7 @@ La presente guía se realizó buscando los siguientes objetivos:
     sub 'CrearCliente'
        // Se crea el cliente
        &ClienteBC = new()
-       &ClienteBC.CliNom = "John Doe"
+       &ClienteBC.CliNom = 'John Doe'
        &ClienteBC.Save()
     endsub
     ```
@@ -496,7 +498,7 @@ La presente guía se realizó buscando los siguientes objetivos:
 
     ```javascript
     // TODO: Implementar la subrutina
-    sub "CrearCliente"
+    sub 'CrearCliente'
     endsub
     ```
 
@@ -566,12 +568,12 @@ La presente guía se realizó buscando los siguientes objetivos:
     // también está bien - Cuando existen múltiples case y la acción es de una sola línea.
     // Esto facilita leer todas las opciones sin necesidad de scroll.
     do case
-       case &Action = Action.Update      do 'DoUpdate'
-       case &Action = Action.Insert      do 'DoInsert'
-       case &Action = Action.Regenerate  do 'DoRegenerate'
-       case &Action = Action.Clean       do 'DoClean'
-       case &Action = Action.Refresh     do 'DoRefresh'
-       case &Action = Action.Reload      do 'DoReload'
+       case &Action = Actions.Update     do 'DoUpdate'
+       case &Action = Actions.Insert     do 'DoInsert'
+       case &Action = Actions.Regenerate do 'DoRegenerate'
+       case &Action = Actions.Clean      do 'DoClean'
+       case &Action = Actions.Refresh    do 'DoRefresh'
+       case &Action = Actions.Reload     do 'DoReload'
        otherwise                         do 'UnexpectedAction'
 	endcase
     ```
@@ -582,15 +584,16 @@ La presente guía se realizó buscando los siguientes objetivos:
 
     ```javascript
     // mal
-    for each Documentos
-       if DocTipo = DocumentoTipos.Ventas
+    for each Documento
+       if DocTipo = DocumentoTipos.Venta
           ...
        endif
     endfor
 
     // bien
-    for each
-       where DocTipo = DocumentoTipos.Ventas
+    for each Documento
+       where DocTipo = DocumentoTipos.Venta
+
        ...
     endfor
     ```
@@ -600,15 +603,16 @@ La presente guía se realizó buscando los siguientes objetivos:
 
     ```javascript
     // mal
-    for each Documentos
-       where DocTipo = DocumentoTipos.Ventas
+    for each Documento
+       where DocTipo = DocumentoTipos.Venta
        where DocFch >= &FchIni or null(&FchIni)
+
        ...
     endfor
 
     // bien
-    for each
-       where DocTipo = DocumentoTipos.Ventas
+    for each Documento
+       where DocTipo = DocumentoTipos.Venta
        where DocFch >= &FchIni when not &FchIni.IsEmpty()
 
        ...
@@ -651,7 +655,7 @@ La presente guía se realizó buscando los siguientes objetivos:
 	 parm( in:&CliNom, in:&CliApe, in:&CliTel, in:&CliDir, in:&CliDOB);
 
 	 // bien
-	 parm( in:&sdtCliente);
+	 parm( in:&Cliente);
 
 	 // Ejemplo de un webservice
 	 // mal
@@ -667,7 +671,7 @@ La presente guía se realizó buscando los siguientes objetivos:
 
   <a name="subs--title"></a><a name="9.1"></a>
   - [9.1](#subs--title) Al definir subrutinas agregar el nombre como comentario en la misma línea.
-  > Con esto logramos ver el nombre de las sub-rutinas al momento de colapsar las mismas.
+  > Con esto logramos ver el nombre de las sub-rutinas al momento de colapsar las mismas. Es la excepción a la regla [6.2](#comments--singleline), que pide no comentar al final de la línea.
 
   ```javascript
    // mal
@@ -705,10 +709,10 @@ La presente guía se realizó buscando los siguientes objetivos:
 
 	```javascript
 	// Parameters
-	parm( out:&Version)
+	parm( out:&Version);
 
 	// Source
-	&Version = !"1.05.06"
+	&Version = !'1.05.06'
 	```
 
   <a name="bpractices--defpro"></a><a name="10.3"></a>
